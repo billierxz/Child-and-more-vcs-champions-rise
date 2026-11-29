@@ -77,8 +77,8 @@ local EXTRA_ANIM_DATA = {
  -- Anim 70442581520184: 2 voicelines que se turnan
  {id=70442581520184, name="CHILD - Rubber Glue / Own Power", char="CHILD", mode="cycle", group="main", cooldown=0,
   files={"https://github.com/billierxz/Champions-rise-Vcs/blob/c88c4eb2e6539da11170865f52c403624fad7a64/piedras%20vc%20I%20am%20rubber%20and%20you%27re%20glue..mp3","https://github.com/billierxz/Champions-rise-Vcs/blob/78a693268fc7538dba45bfdf7783944d55b73e1b/Will%20use%20their%20own%20power%20to%20destroy%20them..mp3"},
-  displayNames={"I am rubber and you%27re glue","Will use their own power to destroy them."},
-  quotes={{t1="I am rubber and you%27re glue",start=0,split=0,t2=""},{t1="Will use their own power to destroy them.",start=0,split=0,t2=""}}, defaultVols={3.0,3.0}, nocancel={true,true}},
+  displayNames={"I am rubber and you're glue","Will use their own power to destroy them."},
+  quotes={{t1="I am rubber and you're glue",start=0,split=0,t2=""},{t1="Will use their own power to destroy them.",start=0,split=0,t2=""}}, defaultVols={3.0,3.0}, nocancel={true,true}},
  -- PEGA AQUI ZATANNA / AGATHA
 }
 local EXTRA_ANIM_BY_ID = {} for _,d in ipairs(EXTRA_ANIM_DATA) do EXTRA_ANIM_BY_ID[d.id]=d end
