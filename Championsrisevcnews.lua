@@ -1,5 +1,5 @@
 
--- CHAMPIONS RISE VOICELINES - V15 CHILD
+-- CHAMPIONS RISE VOICELINES - V17 CHILD
 -- by billierxz
 -- Tabs: CHILD / ZATANNA / AGATHA / COLOR GLOB
 -- CHILD: Clap (76928116463481) + Pretty/Burn/You cant kill me (80634630789945) + Fun (118882565158512) + Are you though (98510301162227) + Are you really (94427307863066)
@@ -14,7 +14,7 @@ local Workspace = game:GetService("Workspace")
 local player = Players.LocalPlayer
 local getasset = getcustomasset or getsynasset
 local copyToClipboard = setclipboard or toclipboard or set_clipboard or (Clipboard and Clipboard.set)
-local SAVE_FILE = "ChampionsRiseVoicelines_V15.json"
+local SAVE_FILE = "ChampionsRiseVoicelines_V17.json"
 local VolumeData = {} local CustomQuoteEdits = {} local VoicelinesActivas = true local VfxActivos = true local SoloMisVoces = false
 local STAR_EMBLEM_URL = "https://i.postimg.cc/brck1DN4/1000331975-Photoroom.png"
 local ENERGY_BEAM_URL = "https://i.postimg.cc/Y2RQv9wp/1000331989-Photoroom.png"
@@ -37,9 +37,10 @@ local function getDefaultInnerColorSequence() return ColorSequence.new({ColorSeq
 local function applyInnerColorToLayer(innerLayer) if not innerLayer then return end local g=innerLayer:FindFirstChild("InnerGrad") if CustomGlobeColor then if g then g.Enabled=false end for _,ch in ipairs(innerLayer:GetChildren()) do if ch:IsA("Frame") then ch.BackgroundColor3=CustomGlobeColor end end else if g then g.Color=getDefaultInnerColorSequence() g.Enabled=true end for _,ch in ipairs(innerLayer:GetChildren()) do if ch:IsA("Frame") then ch.BackgroundColor3=Color3.fromRGB(255,255,255) end end end end
 
 
+local function round1(n) n=tonumber(n) or 0 return math.floor(n*10+0.5)/10 end local function fmt1(n) return string.format("%.1f", round1(n)) end local CustomStepsEdits={} local CustomStepsAccum={} -- [key]=true si JUNTAR esta ON: I -> I can -> I can do better -- [id_clip]={{text="I",wait=2},{text="can do",wait=1},{text="better",wait=0}}
 -- BURN EDITOR (TEMPORAL - NO QUITAR hasta acabar las 3 pestanas CHILD/ZATANNA/AGATHA)
 -- Aqui guardas los tiempos que tu pones en el editor. El boton COPIAR copia todo esto.
-local BurnConfig = {count=6, appearDelay=0.20, jumpTime=0.16, holdTime=0.18, gapTime=0.14, sway=0.06, jumpHeight=0.045}
+local BurnConfig = {count=6, appearDelay=0.2, jumpTime=0.2, holdTime=0.4, gapTime=0.2, jumpForward=0.08, pulseScale=1.35, shakeAmount=0.04, flipAmount=18, shakeTimes=3, jumpHeight=0.05}
 
 -- ==================== DATOS CHILD ====================
 local EXTRA_ANIM_DATA = {
@@ -97,8 +98,8 @@ local EXTRA_ANIM_DATA = {
  -- PEGA AQUI ZATANNA / AGATHA
 }
 local EXTRA_ANIM_BY_ID = {} for _,d in ipairs(EXTRA_ANIM_DATA) do EXTRA_ANIM_BY_ID[d.id]=d end
-if isfile and isfile(SAVE_FILE) then pcall(function() local dec=HttpService:JSONDecode(readfile(SAVE_FILE)) if type(dec)=="table" then VolumeData=dec if VolumeData._vfxEnabled~=nil then VfxActivos=VolumeData._vfxEnabled end if VolumeData._onlyMe~=nil then SoloMisVoces=VolumeData._onlyMe end if type(VolumeData._customQuotes)=="table" then CustomQuoteEdits=VolumeData._customQuotes end if type(VolumeData._globeInnerHex)=="string" then local col,norm=parseHexColor(VolumeData._globeInnerHex) if col then CustomGlobeColor=col CustomGlobeHex=norm end end if type(VolumeData._globeInnerName)=="string" and VolumeData._globeInnerName~="" then CustomGlobeName=VolumeData._globeInnerName end if type(VolumeData._savedGlobeColors)=="table" then SavedGlobeColors=VolumeData._savedGlobeColors end if type(VolumeData._burnConfig)=="table" then for k,v in pairs(VolumeData._burnConfig) do BurnConfig[k]=v end end end end) end
-local function saveConfig() VolumeData._vfxEnabled=VfxActivos VolumeData._onlyMe=SoloMisVoces VolumeData._customQuotes=CustomQuoteEdits VolumeData._globeInnerHex=CustomGlobeHex VolumeData._globeInnerName=CustomGlobeName VolumeData._savedGlobeColors=SavedGlobeColors VolumeData._burnConfig=BurnConfig if writefile then pcall(function() writefile(SAVE_FILE,HttpService:JSONEncode(VolumeData)) end) end end
+if isfile and isfile(SAVE_FILE) then pcall(function() local dec=HttpService:JSONDecode(readfile(SAVE_FILE)) if type(dec)=="table" then VolumeData=dec if VolumeData._vfxEnabled~=nil then VfxActivos=VolumeData._vfxEnabled end if VolumeData._onlyMe~=nil then SoloMisVoces=VolumeData._onlyMe end if type(VolumeData._customQuotes)=="table" then CustomQuoteEdits=VolumeData._customQuotes end if type(VolumeData._globeInnerHex)=="string" then local col,norm=parseHexColor(VolumeData._globeInnerHex) if col then CustomGlobeColor=col CustomGlobeHex=norm end end if type(VolumeData._globeInnerName)=="string" and VolumeData._globeInnerName~="" then CustomGlobeName=VolumeData._globeInnerName end if type(VolumeData._savedGlobeColors)=="table" then SavedGlobeColors=VolumeData._savedGlobeColors end if type(VolumeData._burnConfig)=="table" then for k,v in pairs(VolumeData._burnConfig) do BurnConfig[k]=v end end if type(VolumeData._stepsEdits)=="table" then CustomStepsEdits=VolumeData._stepsEdits end if type(VolumeData._stepsAccum)=="table" then CustomStepsAccum=VolumeData._stepsAccum end local _bd={count=6,appearDelay=0.2,jumpTime=0.2,holdTime=0.4,gapTime=0.2,jumpForward=0.08,pulseScale=1.35,shakeAmount=0.04,flipAmount=18,shakeTimes=3,jumpHeight=0.05} for k,v in pairs(_bd) do if BurnConfig[k]==nil then BurnConfig[k]=v end end end end) end
+local function saveConfig() VolumeData._vfxEnabled=VfxActivos VolumeData._onlyMe=SoloMisVoces VolumeData._customQuotes=CustomQuoteEdits VolumeData._globeInnerHex=CustomGlobeHex VolumeData._globeInnerName=CustomGlobeName VolumeData._savedGlobeColors=SavedGlobeColors VolumeData._burnConfig=BurnConfig VolumeData._stepsEdits=CustomStepsEdits VolumeData._stepsAccum=CustomStepsAccum if writefile then pcall(function() writefile(SAVE_FILE,HttpService:JSONEncode(VolumeData)) end) end end
 local function getClipVolume(k,d) local v=VolumeData[k] if type(v)=="number" and v>0 then return v end return d or 3.0 end
 local function getEffectiveQuoteSpec(a,idx) local b=(a.quotes and a.quotes[idx]) or {t1=a.displayNames[idx] or a.name,start=0,split=0,t2="",split2=0,t3="",audioDelay=0} local s=CustomQuoteEdits[tostring(a.id).."_"..tostring(idx)] if type(s)=="table" then return {t1=s.t1~=nil and tostring(s.t1) or (b.t1 or ""),start=tonumber(s.start) or tonumber(b.start) or 0,split=tonumber(s.split) or tonumber(b.split) or 0,t2=s.t2~=nil and tostring(s.t2) or (b.t2 or ""),split2=tonumber(s.split2) or tonumber(b.split2) or 0,t3=s.t3~=nil and tostring(s.t3) or (b.t3 or ""),audioDelay=tonumber(s.audioDelay) or tonumber(b.audioDelay) or 0} end return {t1=b.t1 or "",start=tonumber(b.start) or 0,split=tonumber(b.split) or 0,t2=b.t2 or "",split2=tonumber(b.split2) or 0,t3=b.t3 or "",audioDelay=tonumber(b.audioDelay) or 0} end
 
@@ -155,8 +156,7 @@ end
 local function spawnPlasmaLeakDrop(parentLayer,ox,oy) if not parentLayer or not parentLayer.Parent then return end local drop=Instance.new("Frame") drop.Name="DynamicPlasmaDrop" drop.AnchorPoint=Vector2.new(0.5,0.5) drop.Position=UDim2.new(ox,0,oy,0) drop.Size=UDim2.new(0.015,0,0.024,0) drop.BackgroundColor3=({COLOR_CELESTE,COLOR_VIOLETA,Color3.fromRGB(210,245,255)})[math.random(1,3)] drop.BackgroundTransparency=0.1 drop.BorderSizePixel=0 drop.ZIndex=13 drop.Parent=parentLayer Instance.new("UICorner",drop).CornerRadius=UDim.new(1,0) local ds=Instance.new("UIStroke",drop) ds.Color=SHIELD_SEPARATOR ds.Thickness=1 local drift=(math.random()-0.5)*0.12 local fallY=math.min(oy+0.18+math.random()*0.16,0.97) local dur=0.65+math.random()*0.30 local tw=TweenService:Create(drop,TweenInfo.new(dur,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Position=UDim2.new(math.clamp(ox+drift,0.05,0.95),0,fallY,0),Size=UDim2.new(0.008,0,0.036,0),BackgroundTransparency=1}) TweenService:Create(ds,TweenInfo.new(dur,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Transparency=1}):Play() tw:Play() tw.Completed:Connect(function() if drop then drop:Destroy() end end) end
 local function startProgressiveEnergyBreach(cloudRoot,sessionId,char) if not cloudRoot then return end local bl=cloudRoot:FindFirstChild("EnergyBreachLayer") if not bl then return end bl.Visible=true local bo=bl:FindFirstChild("BreachOrigin") local oring=bl:FindFirstChild("OriginRing") local ors=oring and oring:FindFirstChild("OriginRingStroke") if bo then bo.Size=UDim2.new(0,0,0,0) bo.BackgroundTransparency=1 end if oring then oring.Size=UDim2.new(0,0,0,0) if ors then ors.Transparency=1 end end task.delay(0.24,function() if not bl or not bl.Parent then return end if char and char:GetAttribute("VoiceSession")~=sessionId then return end if bo then bo.BackgroundTransparency=0.05 TweenService:Create(bo,TweenInfo.new(0.22,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Size=UDim2.new(0.032,0,0.048,0)}):Play() end if oring and ors then ors.Transparency=0.1 TweenService:Create(oring,TweenInfo.new(0.45,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Size=UDim2.new(0.18,0,0.26,0)}):Play() TweenService:Create(ors,TweenInfo.new(0.45,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Transparency=1}):Play() end end) for step=1,5 do task.delay(0.45+(step-1)*0.10,function() if bl and bl.Parent and (not char or char:GetAttribute("VoiceSession")==sessionId) then spawnPlasmaLeakDrop(bl,0.548+(math.random()-0.5)*0.02,0.20+(step-1)*0.075) end end) end end
 
--- BURN: 1 Burn a la vez, movimiento SOLO a las LETRAS, el globo NO se mueve.
--- Aparece Burn, cada letra salta/palpita y se balancea a un lado y al otro, desaparece, luego otra vez. Total = BurnConfig.count (6 por defecto, lo cambias en el editor).
+-- BURN V16: salta hacia ADELANTE palpitando + SHAKE lados + VOLTEO. Globo NO se mueve, solo letras.
 local function startBurnBounce(char, sessionId)
  task.spawn(function()
   local total = tonumber(BurnConfig.count) or 6
@@ -164,10 +164,8 @@ local function startBurnBounce(char, sessionId)
    if not char or char:GetAttribute("VoiceSession")~=sessionId then return end
    local bb=charBillboards[char] if not bb or not bb.Parent then return end local cr=bb:FindFirstChild("CloudRoot") if not cr then return end
    local stz=cr:FindFirstChild("SafeTextZone") local qb=stz and stz:FindFirstChild("QuoteBox") local ql=qb and qb:FindFirstChild("QuoteLbl")
-   if ql then ql.Text="" end -- ocultamos el texto normal, usamos letras sueltas
-   -- Crear 4 letras sueltas: B u r n
-   local letters={}
-   local word="Burn"
+   if ql then ql.Text="" end
+   local letters={} local word="Burn"
    for li=1,#word do
     local lt=Instance.new("TextLabel") lt.Name="BurnLetter_"..li lt.AnchorPoint=Vector2.new(0.5,0.5)
     lt.Position=UDim2.new(0.32+(li-1)*0.12,0,0.5,0) lt.Size=UDim2.new(0.14,0,0.9,0)
@@ -177,25 +175,23 @@ local function startBurnBounce(char, sessionId)
     local gr=Instance.new("UIGradient",lt) gr.Rotation=12 gr.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,COLOR_CELESTE),ColorSequenceKeypoint.new(0.5,COLOR_ROJO),ColorSequenceKeypoint.new(1,COLOR_VIOLETA)})
     table.insert(letters, lt)
    end
-   task.wait(tonumber(BurnConfig.appearDelay) or 0.20)
-   -- Cada letra salta/palpita y se balancea: izq, der, izq, der. El globo (CloudRoot) NO se mueve.
+   task.wait(round1(BurnConfig.appearDelay))
+   local jt=round1(BurnConfig.jumpTime) local pulse=tonumber(BurnConfig.pulseScale) or 1.35 local fwd=tonumber(BurnConfig.jumpForward) or 0.08 local jh=tonumber(BurnConfig.jumpHeight) or 0.05 local flip=tonumber(BurnConfig.flipAmount) or 18 local shake=tonumber(BurnConfig.shakeAmount) or 0.04 local shakeN=tonumber(BurnConfig.shakeTimes) or 3
    for li, lt in ipairs(letters) do
     if not char or char:GetAttribute("VoiceSession")~=sessionId then break end
-    local side = (li%2==1) and -(tonumber(BurnConfig.sway) or 0.06) or (tonumber(BurnConfig.sway) or 0.06)
-    local baseX = 0.32+(li-1)*0.12
-    -- salto: sube + a un lado + crece (pulso)
-    TweenService:Create(lt, TweenInfo.new(tonumber(BurnConfig.jumpTime) or 0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position=UDim2.new(baseX+side,0,0.5-(tonumber(BurnConfig.jumpHeight) or 0.045),0), Size=UDim2.new(0.17,0,1.05,0), Rotation=side*180}):Play()
-    task.wait(tonumber(BurnConfig.jumpTime) or 0.16)
-    if not char or char:GetAttribute("VoiceSession")~=sessionId then break end
-    -- baja + al otro lado
-    TweenService:Create(lt, TweenInfo.new(tonumber(BurnConfig.jumpTime) or 0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position=UDim2.new(baseX-side,0,0.5,0), Size=UDim2.new(0.14,0,0.9,0), Rotation=0}):Play()
-    task.wait(tonumber(BurnConfig.jumpTime) or 0.16)
+    local baseX=0.32+(li-1)*0.12 local dir=(li%2==1) and 1 or -1
+    TweenService:Create(lt, TweenInfo.new(jt, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position=UDim2.new(baseX+fwd,0,0.5-jh,0), Size=UDim2.new(0.14*pulse,0,0.9*pulse,0), Rotation=flip*dir}):Play() task.wait(jt)
+    TweenService:Create(lt, TweenInfo.new(jt, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position=UDim2.new(baseX+fwd,0,0.5,0), Size=UDim2.new(0.14,0,0.9,0), Rotation=0}):Play() task.wait(jt)
    end
-   task.wait(tonumber(BurnConfig.holdTime) or 0.18)
-   -- Se quita: desaparecen las letras, no se acumulan
+   for sh=1, shakeN do
+    for _, lt in ipairs(letters) do TweenService:Create(lt, TweenInfo.new(0.06, Enum.EasingStyle.Linear), {Position=UDim2.new(lt.Position.X.Scale-shake,0,lt.Position.Y.Scale,0), Rotation=-flip*0.5}):Play() end task.wait(0.06)
+    for _, lt in ipairs(letters) do TweenService:Create(lt, TweenInfo.new(0.06, Enum.EasingStyle.Linear), {Position=UDim2.new(lt.Position.X.Scale+shake*2,0,lt.Position.Y.Scale,0), Rotation=flip*0.5}):Play() end task.wait(0.06)
+    for _, lt in ipairs(letters) do TweenService:Create(lt, TweenInfo.new(0.06, Enum.EasingStyle.Linear), {Position=UDim2.new(lt.Position.X.Scale-shake,0,lt.Position.Y.Scale,0), Rotation=0}):Play() end task.wait(0.06)
+   end
+   task.wait(round1(BurnConfig.holdTime))
    for _, lt in ipairs(letters) do if lt then lt:Destroy() end end
    if ql then ql.Text="" end
-   task.wait(tonumber(BurnConfig.gapTime) or 0.14)
+   task.wait(round1(BurnConfig.gapTime))
   end
  end)
 end
@@ -217,6 +213,27 @@ local function transitionBubbleQuote(char,sessionId,newText) if not char or not 
 local function showThoughtBubble(char,data,sessionId,overrideQuote) local bb=getBillboard(char) if not bb then return end local vfxType=(data and data.vfxType) or "random" local isSong=(data and data.isSong)==true local isSadDeath=(data and data.isSadDeath)==true setHeadParticles(char,true,isSadDeath) if not VfxActivos then bb.Enabled=false return end local cr=bb:FindFirstChild("CloudRoot") if not cr then return end resetBubbleGeometry(cr) local br=cr:FindFirstChild("EnergyBreachLayer") if br then if isSadDeath then startProgressiveEnergyBreach(cr,sessionId,char) else br.Visible=false end end local sg=cr:FindFirstChild("ShieldGroup") local bl2=sg and sg:FindFirstChild("BorderLayer") local bgg=bl2 and bl2:FindFirstChild("BorderGrad") if bgg then bgg.Color=isSadDeath and ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromRGB(115,185,250)),ColorSequenceKeypoint.new(0.50,Color3.fromRGB(130,110,200)),ColorSequenceKeypoint.new(1,Color3.fromRGB(85,135,205))}) or ColorSequence.new({ColorSequenceKeypoint.new(0,COLOR_CELESTE),ColorSequenceKeypoint.new(0.28,COLOR_ROJO),ColorSequenceKeypoint.new(0.50,COLOR_VIOLETA),ColorSequenceKeypoint.new(0.72,COLOR_ROJO),ColorSequenceKeypoint.new(1,COLOR_CELESTE)}) end local hs=cr:FindFirstChild("HeaderSignature") local ntg=hs and hs:FindFirstChild("NameTextGroup") local sc=ntg and ntg:FindFirstChild("ShadowCyan") local sr=ntg and ntg:FindFirstChild("ShadowRed") local hl=ntg and ntg:FindFirstChild("HeaderLbl") local stz=cr:FindFirstChild("SafeTextZone") local qb=stz and stz:FindFirstChild("QuoteBox") local ql=qb and qb:FindFirstChild("QuoteLbl") local fullText=overrideQuote or (data and (data.quote or data.key)) or "" local heroName=((data and (data.hero or data.char)) or "CHILD"):upper() if hl then hl.Text=heroName end if sc then sc.Text=heroName end if sr then sr.Text=heroName end if activeBillboards[char] then for _,tw in ipairs(activeBillboards[char]) do if tw then tw:Cancel() end end end activeBillboards[char]={} bb.Enabled=true bb.StudsOffset=Vector3.new(2.15,1.90,0) cr.Visible=true cr.Size=UDim2.new(0.12,0,0.12,0) local tO=TweenService:Create(bb,TweenInfo.new(0.35,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{StudsOffset=isSadDeath and Vector3.new(2.55,1.72,0) or Vector3.new(2.55,2.15,0)}) local tP=TweenService:Create(cr,TweenInfo.new(0.35,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Size=UDim2.new(1,0,1,0)}) table.insert(activeBillboards[char],tO) table.insert(activeBillboards[char],tP) tO:Play() tP:Play() if sessionId then startCaptionEffectsLoop(char,sessionId,vfxType,isSong,isSadDeath) end if data and data.burnBounce then startBurnBounce(char,sessionId) end if ql and sessionId then local qs=ql:FindFirstChild("QuoteStroke") or ql:FindFirstChildOfClass("UIStroke") local tg=ql:FindFirstChild("TextLightGrad") if isSadDeath then ql.Font=Enum.Font.SpecialElite if tg then tg.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromRGB(185,225,255)),ColorSequenceKeypoint.new(0.50,Color3.fromRGB(160,145,215)),ColorSequenceKeypoint.new(1,Color3.fromRGB(140,190,245))}) end else ql.Font=Enum.Font.Bangers if tg then tg.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,COLOR_CELESTE),ColorSequenceKeypoint.new(0.32,COLOR_ROJO),ColorSequenceKeypoint.new(0.50,COLOR_VIOLETA),ColorSequenceKeypoint.new(0.68,COLOR_ROJO),ColorSequenceKeypoint.new(1,COLOR_CELESTE)}) end end ql.Visible=true ql.TextTransparency=0 if qs then qs.Transparency=0 end ql.Text="" task.spawn(function() for i=1,#fullText do if char:GetAttribute("VoiceSession")~=sessionId then return end ql.Text=string.sub(fullText,1,i) task.wait(isSadDeath and 0.045 or ((#fullText>35) and 0.032 or 0.015)) end end) end end
 local function endVoicelineEffect(char,sessionId) if not char or char:GetAttribute("VoiceSession")~=sessionId then return end activeCaptionLoops[char]=nil setHeadParticles(char,false) local bb=charBillboards[char] if bb and bb.Parent then local cr=bb:FindFirstChild("CloudRoot") if cr and cr.Visible then local sh=TweenService:Create(cr,TweenInfo.new(0.26,Enum.EasingStyle.Back,Enum.EasingDirection.In),{Size=UDim2.new(0,0,0,0)}) sh:Play() sh.Completed:Connect(function() if char:GetAttribute("VoiceSession")==sessionId and bb and bb.Parent then cr.Visible=false bb.Enabled=false resetBubbleGeometry(cr) end end) else bb.Enabled=false end end end
 local function runBubbleTimeline(char,bubbleData,sessionId,text1,startDelay,splitDelay,text2,isSecondStep,splitDelay2,text3) if not char then return 0 end startDelay=math.max(0,tonumber(startDelay) or 0) splitDelay=math.max(0,tonumber(splitDelay) or 0) splitDelay2=math.max(0,tonumber(splitDelay2) or 0) text1=text1 or "" text2=text2 or "" text3=text3 or "" char:SetAttribute("VoiceSession",sessionId) local function triggerShow() if not char or not char.Parent then return end if char:GetAttribute("VoiceSession")~=sessionId then return end if isSecondStep then transitionBubbleQuote(char,sessionId,text1) else showThoughtBubble(char,bubbleData,sessionId,text1) end if text2~="" then local w1=(splitDelay>0) and splitDelay or 1.2 task.delay(w1,function() if not char or not char.Parent then return end if char:GetAttribute("VoiceSession")~=sessionId then return end transitionBubbleQuote(char,sessionId,text2) if text3~="" then local w2=(splitDelay2>0) and splitDelay2 or 1.2 task.delay(w2,function() if char and char.Parent and char:GetAttribute("VoiceSession")==sessionId then transitionBubbleQuote(char,sessionId,text3) end end) end end) end end if startDelay>0 then local bb=charBillboards[char] if not isSecondStep and bb and bb.Parent then bb.Enabled=false end task.delay(startDelay,triggerShow) else triggerShow() end local minVis=startDelay+1.4 if text2~="" then local e1=(splitDelay>0) and splitDelay or 1.2 if text3~="" then local e2=(splitDelay2>0) and splitDelay2 or 1.2 minVis=startDelay+e1+e2+1.5 else minVis=startDelay+e1+1.5 end elseif splitDelay>0 then minVis=startDelay+splitDelay end return minVis end
+local function runStepsOrBubble(char,bubbleData,sessionId,animData,stepIdx,q)
+ local key=tostring(animData.id).."_"..tostring(stepIdx) local steps=CustomStepsEdits[key]
+ if steps and #steps>0 and CustomStepsAccum[key] then local acc={} local cum="" for i,st in ipairs(steps) do cum=(cum=="" and tostring(st.text) or cum.." "..tostring(st.text)) acc[i]={text=cum, wait=round1(st.wait)} end steps=acc end
+ if not steps or #steps==0 then return runBubbleTimeline(char,bubbleData,sessionId,q.t1,q.start,q.split,q.t2,stepIdx>1,q.split2,q.t3) end
+ -- Pasos secuenciales: Paso1 -> espera wait1 -> Paso2 -> espera wait2 -> Paso3 ...
+ local t1=steps[1] and steps[1].text or "" local w1=steps[1] and round1(steps[1].wait) or 0
+ local t2=steps[2] and steps[2].text or "" local w2=steps[2] and round1(steps[2].wait) or 0
+ local t3=steps[3] and steps[3].text or "" local w3=steps[3] and round1(steps[3].wait) or 0
+ local mv=runBubbleTimeline(char,bubbleData,sessionId,t1,q.start,w1,t2,stepIdx>1,w2,t3)
+ -- Pasos 4 en adelante: se muestran despues de los primeros 3, encadenados con sus waits
+ if #steps>3 then
+  local delayAcc=(q.start or 0)+w1+w2+w3
+  for si=4,#steps do
+   local st=steps[si] local prevWait=steps[si-1] and round1(steps[si-1].wait) or 0
+   task.delay(delayAcc, function() if char and char.Parent and char:GetAttribute("VoiceSession")==sessionId then transitionBubbleQuote(char,sessionId,st.text) end end)
+   delayAcc=delayAcc+round1(st.wait)
+  end
+  mv=math.max(mv, delayAcc+1.5)
+ end
+ return mv
+end
 local function scheduleBubbleEnd(char,sessionId,pStart,minVis) if not char then return end local rem=(minVis or 0)-(tick()-pStart) if rem>0.05 then task.delay(rem,function() endVoicelineEffect(char,sessionId) end) else endVoicelineEffect(char,sessionId) end end
 
 -- AUDIO + COOLDOWN
@@ -233,7 +250,7 @@ local function getAudioSource(rawSrc,cacheKey,srcType)
  -- 2) Codificar caracteres que rompen HttpGet / SoundId: espacio, apóstrofe, paréntesis
  finalUrl = finalUrl:gsub(" ", "%%20"):gsub("'", "%%27"):gsub("%(", "%%28"):gsub("%)", "%%29")
  local hash=0 for i=1,#finalUrl do hash=(hash*31+string.byte(finalUrl,i))%1000000007 end
- local safeKey=tostring(cacheKey):gsub("[^%w_]","") local fileName="v15_cr_"..safeKey.."_"..tostring(hash)..".mp3"
+ local safeKey=tostring(cacheKey):gsub("[^%w_]","") local fileName="v17_cr_"..safeKey.."_"..tostring(hash)..".mp3"
  -- 3) Si el cache viejo es HTML / 404 de GitHub, borrarlo. Eso era lo que hacía fallar a pekabe / fire ball / rubber.
  local function isBadBody(b) if type(b)~="string" or #b<500 then return true end local h=b:sub(1,64):lower() if h:find("<html") or h:find("<!doctype") or h:find("not found") then return true end return false end
  if isfile and isfile(fileName) then
@@ -277,12 +294,12 @@ local function playExtraVoiceline(animData,targetChar,animTrack,forceIndex,isPre
  -- burnBounce solo si este clip es el de Burn
  local clipForBounce = forceIndex -- en preview/cycle se calcula abajo, se vuelve a checar en startClip
  local bubbleData={hero=animData.char,char=animData.char,vfxType="response",isSadDeath=false,burnBounce=false}
- if not isPreview then stopMainExtraForChar(targetChar) end local currentSounds={}
+ if not isPreview then stopMainExtraForChar(targetChar) else pcall(function() endVoicelineEffect(targetChar, nil) end) end local currentSounds={}
  local function finishSession(ps,mv) scheduleBubbleEnd(targetChar,sessionId,ps or tick(),mv or 0) end
  local function onCancel() if cancelled then return end cancelled=true local stopped=false for _,s in ipairs(currentSounds) do if s and s.sound and not s.noCancel then stopped=true if s.idx then activeExtraVoices[s.idx]=nil end pcall(function() local tw=TweenService:Create(s.sound,TweenInfo.new(0.2,Enum.EasingStyle.Sine),{Volume=0}) tw:Play() tw.Completed:Connect(function() pcall(function() s.sound:Stop() s.sound:Destroy() end) end) end) end end if stopped then endVoicelineEffect(targetChar,sessionId) end end
  if animTrack and animData.group~="main_nocancel" then animTrack.Stopped:Connect(onCancel) end
  if animData.mode=="chain" and not forceIndex then
-  local function playChainStep(stepIdx) if cancelled or (not VoicelinesActivas and not isPreview) then return end if isPreview and myPreviewToken~=previewSessionToken then return end if stepIdx>#animData.files then finishSession(tick(),0) return end local dly=(stepIdx==2 and 0.15) or (stepIdx==3 and 0.5) or 0 if dly>0 then task.wait(dly) end if cancelled or (not VoicelinesActivas and not isPreview) then return end local vk=tostring(animData.id).."_"..tostring(stepIdx) local vol=getClipVolume(vk,animData.defaultVols[stepIdx] or 3.0) local q=getEffectiveQuoteSpec(animData,stepIdx) local nc=(not isPreview) and ((animData.group=="main_nocancel") or (animData.nocancel and animData.nocancel[stepIdx]==true)) local src=getAudioSource(animData.files[stepIdx],"extra_"..animData.id.."_"..stepIdx,"url") if not src then playChainStep(stepIdx+1) return end local ps=tick() bubbleData.burnBounce = (animData.burnClip==stepIdx) local mv=runBubbleTimeline(targetChar,bubbleData,sessionId,q.t1,q.start,q.split,q.t2,stepIdx>1,q.split2,q.t3) if type(src)=="string" and src:match("^https?://") then finishSession(ps,mv) return end local sound=Instance.new("Sound") sound.SoundId=src sound.Volume=math.clamp(vol,0,10) sound.Looped=false sound:SetAttribute("IsCustomVoice",true) sound.Parent=isPreview and CoreGui or player:WaitForChild("PlayerGui") if isPreview then table.insert(activePreviewSounds,sound) end local idx=#activeExtraVoices+1 local si={sound=sound,char=targetChar,animId=animData.id,sessionId=sessionId,noCancel=nc,idx=idx} activeExtraVoices[idx]=si table.insert(currentSounds,si) local done=false local function ns() if done then return end done=true activeExtraVoices[idx]=nil pcall(function() sound:Stop() sound:Destroy() end) if stepIdx>=#animData.files then finishSession(ps,mv) else playChainStep(stepIdx+1) end end sound.Ended:Connect(ns) task.delay(10,ns) sound:Play() end task.spawn(function() playChainStep(1) end)
+  local function playChainStep(stepIdx) if cancelled or (not VoicelinesActivas and not isPreview) then return end if isPreview and myPreviewToken~=previewSessionToken then return end if stepIdx>#animData.files then finishSession(tick(),0) return end local dly=(stepIdx==2 and 0.15) or (stepIdx==3 and 0.5) or 0 if dly>0 then task.wait(dly) end if cancelled or (not VoicelinesActivas and not isPreview) then return end local vk=tostring(animData.id).."_"..tostring(stepIdx) local vol=getClipVolume(vk,animData.defaultVols[stepIdx] or 3.0) local q=getEffectiveQuoteSpec(animData,stepIdx) local nc=(not isPreview) and ((animData.group=="main_nocancel") or (animData.nocancel and animData.nocancel[stepIdx]==true)) local src=getAudioSource(animData.files[stepIdx],"extra_"..animData.id.."_"..stepIdx,"url") if not src then playChainStep(stepIdx+1) return end local ps=tick() bubbleData.burnBounce = (animData.burnClip==stepIdx) local mv=runStepsOrBubble(targetChar,bubbleData,sessionId,animData,stepIdx,q) if type(src)=="string" and src:match("^https?://") then finishSession(ps,mv) return end local sound=Instance.new("Sound") sound.SoundId=src sound.Volume=math.clamp(vol,0,10) sound.Looped=false sound:SetAttribute("IsCustomVoice",true) sound.Parent=isPreview and CoreGui or player:WaitForChild("PlayerGui") if isPreview then table.insert(activePreviewSounds,sound) end local idx=#activeExtraVoices+1 local si={sound=sound,char=targetChar,animId=animData.id,sessionId=sessionId,noCancel=nc,idx=idx} activeExtraVoices[idx]=si table.insert(currentSounds,si) local done=false local function ns() if done then return end done=true activeExtraVoices[idx]=nil pcall(function() sound:Stop() sound:Destroy() end) if stepIdx>=#animData.files then finishSession(ps,mv) else playChainStep(stepIdx+1) end end sound.Ended:Connect(ns) task.delay(10,ns) sound:Play() end task.spawn(function() playChainStep(1) end)
  else
   local clipIdx=forceIndex if not clipIdx then local ck=targetChar.Name extraSeq[ck]=extraSeq[ck] or {} local sp=extraSeq[ck][animData.id] or 1 if sp>#animData.files then sp=1 end clipIdx=sp extraSeq[ck][animData.id]=(sp % #animData.files)+1 end
   local vk=tostring(animData.id).."_"..tostring(clipIdx) local vol=getClipVolume(vk,animData.defaultVols[clipIdx] or 3.0) local q=getEffectiveQuoteSpec(animData,clipIdx) local nc=(not isPreview) and ((animData.group=="main_nocancel") or (animData.nocancel and animData.nocancel[clipIdx]==true)) local ad=math.max(0,tonumber(q.audioDelay) or 0)
@@ -302,7 +319,7 @@ local mainFrame=Instance.new("Frame") mainFrame.Size=UDim2.new(0,500,0,620) main
 local mainStroke=Instance.new("UIStroke",mainFrame) mainStroke.Color=COLOR_CELESTE mainStroke.Thickness=1.5 mainStroke.Transparency=0.5 mainFrame.Size=UDim2.new(0,0,0,0) TweenService:Create(mainFrame,TweenInfo.new(0.6,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Size=UDim2.new(0,500,0,620)}):Play()
 task.spawn(function() while task.wait() do if not mainFrame or not mainFrame.Parent then break end mainStroke.Color=GLOBAL_PALETTE[(math.floor(tick()*1.2)%#GLOBAL_PALETTE)+1] end end)
 local topBar=Instance.new("Frame") topBar.Size=UDim2.new(1,0,0,52) topBar.BackgroundTransparency=1 topBar.Active=true topBar.Parent=mainFrame
-local title=Instance.new("TextLabel") title.Size=UDim2.new(0,250,1,0) title.Position=UDim2.new(0,16,0,0) title.BackgroundTransparency=1 title.Text="CHAMPIONS RISE VOICELINES - V15" title.TextColor3=Color3.fromRGB(255,255,255) title.Font=Enum.Font.GothamBlack title.TextSize=14 title.TextXAlignment=Enum.TextXAlignment.Left title.Parent=topBar local tg=Instance.new("UIGradient",title) tg.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,COLOR_CELESTE),ColorSequenceKeypoint.new(0.5,COLOR_ROJO),ColorSequenceKeypoint.new(1,COLOR_VIOLETA)})
+local title=Instance.new("TextLabel") title.Size=UDim2.new(0,250,1,0) title.Position=UDim2.new(0,16,0,0) title.BackgroundTransparency=1 title.Text="CHAMPIONS RISE VOICELINES - V17" title.TextColor3=Color3.fromRGB(255,255,255) title.Font=Enum.Font.GothamBlack title.TextSize=14 title.TextXAlignment=Enum.TextXAlignment.Left title.Parent=topBar local tg=Instance.new("UIGradient",title) tg.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,COLOR_CELESTE),ColorSequenceKeypoint.new(0.5,COLOR_ROJO),ColorSequenceKeypoint.new(1,COLOR_VIOLETA)})
 local vfxBtn=Instance.new("TextButton") vfxBtn.Size=UDim2.new(0,62,0,24) vfxBtn.Position=UDim2.new(1,-214,0.5,-12) vfxBtn.BackgroundColor3=VfxActivos and Color3.fromRGB(70,110,240) or Color3.fromRGB(45,45,55) vfxBtn.Text=VfxActivos and "VFX: ON" or "VFX: OFF" vfxBtn.TextColor3=Color3.fromRGB(255,255,255) vfxBtn.Font=Enum.Font.GothamBold vfxBtn.TextSize=10 vfxBtn.Parent=topBar Instance.new("UICorner",vfxBtn).CornerRadius=UDim.new(1,0)
 vfxBtn.MouseButton1Click:Connect(function() VfxActivos=not VfxActivos vfxBtn.Text=VfxActivos and "VFX: ON" or "VFX: OFF" TweenService:Create(vfxBtn,TweenInfo.new(0.25),{BackgroundColor3=VfxActivos and Color3.fromRGB(70,110,240) or Color3.fromRGB(45,45,55)}):Play() if not VfxActivos then for ch,bb in pairs(charBillboards) do setHeadParticles(ch,false) if bb then bb.Enabled=false end end end saveConfig() end)
 local switchBg=Instance.new("Frame") switchBg.Size=UDim2.new(0,46,0,24) switchBg.Position=UDim2.new(1,-144,0.5,-12) switchBg.BackgroundColor3=Color3.fromRGB(80,220,120) switchBg.Parent=topBar Instance.new("UICorner",switchBg).CornerRadius=UDim.new(1,0)
@@ -318,7 +335,7 @@ local tabBarFrame=Instance.new("Frame") tabBarFrame.Size=UDim2.new(1,-30,0,42) t
 local tabScroll=Instance.new("ScrollingFrame") tabScroll.Size=UDim2.new(1,-8,1,-4) tabScroll.Position=UDim2.new(0,4,0,2) tabScroll.BackgroundTransparency=1 tabScroll.ScrollingDirection=Enum.ScrollingDirection.X tabScroll.ScrollBarThickness=3 tabScroll.ScrollBarImageColor3=Color3.fromRGB(110,130,185) tabScroll.CanvasSize=UDim2.new(0,0,0,0) tabScroll.Parent=tabBarFrame
 local tabLayout=Instance.new("UIListLayout",tabScroll) tabLayout.FillDirection=Enum.FillDirection.Horizontal tabLayout.VerticalAlignment=Enum.VerticalAlignment.Center tabLayout.Padding=UDim.new(0,6) tabLayout.SortOrder=Enum.SortOrder.LayoutOrder
 RunService.RenderStepped:Connect(function() if tabScroll and tabScroll.Parent then tabScroll.CanvasSize=UDim2.new(0,tabLayout.AbsoluteContentSize.X+8,0,0) end end)
-local TAB_DEFS={{id="CHILD",label="CHILD",color=Color3.fromRGB(95,165,255)},{id="ZATANNA",label="ZATANNA",color=Color3.fromRGB(185,125,255)},{id="AGATHA",label="AGATHA",color=Color3.fromRGB(220,75,135)},{id="COLOR GLOB",label="COLOR GLOB",color=Color3.fromRGB(65,155,235)},{id="BURN EDITOR",label="BURN EDITOR",color=Color3.fromRGB(255,170,40)},{id="EDITOR",label="EDITOR",color=Color3.fromRGB(80,220,130)},{id="CONFIGURACIÓN",label="CONFIGURACIÓN",color=Color3.fromRGB(200,200,220)}}
+local TAB_DEFS={{id="CHILD",label="CHILD",color=Color3.fromRGB(95,165,255)},{id="ZATANNA",label="ZATANNA",color=Color3.fromRGB(185,125,255)},{id="AGATHA",label="AGATHA",color=Color3.fromRGB(220,75,135)},{id="COLOR GLOB",label="COLOR GLOB",color=Color3.fromRGB(65,155,235)},{id="BURN EDITOR",label="BURN EDITOR",color=Color3.fromRGB(255,170,40)},{id="EDITOR",label="EDITOR",color=Color3.fromRGB(80,220,130)},{id="PASOS",label="PASOS",color=Color3.fromRGB(255,120,200)},{id="CONFIGURACIÓN",label="CONFIGURACIÓN",color=Color3.fromRGB(200,200,220)}}
 local tabButtons={} local tabPages={}
 local function createScrollPage(name) local sc=Instance.new("ScrollingFrame") sc.Name="TabPage_"..name sc.Size=UDim2.new(1,-30,1,-112) sc.Position=UDim2.new(0,15,0,104) sc.BackgroundTransparency=1 sc.ScrollBarThickness=4 sc.ScrollBarImageColor3=Color3.fromRGB(100,100,130) sc.Visible=false sc.Parent=mainFrame local ly=Instance.new("UIListLayout",sc) ly.Padding=UDim.new(0,10) ly.SortOrder=Enum.SortOrder.LayoutOrder RunService.RenderStepped:Connect(function() if sc and sc.Parent then sc.CanvasSize=UDim2.new(0,0,0,ly.AbsoluteContentSize.Y+20) end end) return sc end
 local function selectTab(tabId) for _,def in ipairs(TAB_DEFS) do local sel=(def.id==tabId) local btn=tabButtons[def.id] local page=tabPages[def.id] if page then page.Visible=sel end if btn then TweenService:Create(btn,TweenInfo.new(0.22),{BackgroundColor3=sel and def.color or Color3.fromRGB(24,24,34),TextColor3=sel and Color3.fromRGB(255,255,255) or Color3.fromRGB(155,160,185)}):Play() end end end
@@ -403,12 +420,12 @@ do
   local row = Instance.new("Frame") row.Size=UDim2.new(1,-16,0,28) row.Position=UDim2.new(0,8,0,y) row.BackgroundColor3=Color3.fromRGB(14,14,20) row.Parent=parent Instance.new("UICorner",row).CornerRadius=UDim.new(0,6)
   local lb = Instance.new("TextLabel") lb.Size=UDim2.new(0,150,1,0) lb.Position=UDim2.new(0,8,0,0) lb.BackgroundTransparency=1 lb.Text=labelText lb.TextColor3=Color3.fromRGB(185,195,225) lb.Font=Enum.Font.GothamBold lb.TextSize=11 lb.TextXAlignment=Enum.TextXAlignment.Left lb.Parent=row
   local minus = Instance.new("TextButton") minus.Size=UDim2.new(0,30,0,22) minus.Position=UDim2.new(0,162,0,3) minus.BackgroundColor3=Color3.fromRGB(50,50,65) minus.Text="◀" minus.TextColor3=Color3.fromRGB(255,255,255) minus.Font=Enum.Font.GothamBlack minus.TextSize=12 minus.Parent=row Instance.new("UICorner",minus).CornerRadius=UDim.new(0,5)
-  local valBox = Instance.new("TextBox") valBox.Size=UDim2.new(0,70,0,22) valBox.Position=UDim2.new(0,196,0,3) valBox.BackgroundColor3=Color3.fromRGB(10,10,14) valBox.Text=tostring(getVal()) valBox.TextColor3=Color3.fromRGB(255,255,255) valBox.Font=Enum.Font.GothamBold valBox.TextSize=12 valBox.ClearTextOnFocus=false valBox.Parent=row Instance.new("UICorner",valBox).CornerRadius=UDim.new(0,5)
+  local valBox = Instance.new("TextBox") valBox.Size=UDim2.new(0,70,0,22) valBox.Position=UDim2.new(0,196,0,3) valBox.BackgroundColor3=Color3.fromRGB(10,10,14) valBox.Text=fmt1(getVal()) valBox.TextColor3=Color3.fromRGB(255,255,255) valBox.Font=Enum.Font.GothamBold valBox.TextSize=12 valBox.ClearTextOnFocus=false valBox.Parent=row Instance.new("UICorner",valBox).CornerRadius=UDim.new(0,5)
   local plus = Instance.new("TextButton") plus.Size=UDim2.new(0,30,0,22) plus.Position=UDim2.new(0,270,0,3) plus.BackgroundColor3=Color3.fromRGB(50,50,65) plus.Text="▶" plus.TextColor3=Color3.fromRGB(255,255,255) plus.Font=Enum.Font.GothamBlack plus.TextSize=12 plus.Parent=row Instance.new("UICorner",plus).CornerRadius=UDim.new(0,5)
-  local function apply(n) n = math.max(0, n) setVal(n) valBox.Text=tostring(n) saveConfig() end
+  local function apply(n) n = round1(math.max(0, n)) setVal(n) valBox.Text=fmt1(n) saveConfig() end
   minus.MouseButton1Click:Connect(function() apply((tonumber(valBox.Text) or 0) - step) end)
   plus.MouseButton1Click:Connect(function() apply((tonumber(valBox.Text) or 0) + step) end)
-  valBox.FocusLost:Connect(function() local n=tonumber(valBox.Text) if n then apply(n) else valBox.Text=tostring(getVal()) end end)
+  valBox.FocusLost:Connect(function() local n=tonumber(valBox.Text) if n then apply(n) else valBox.Text=fmt1(getVal()) end end)
   return row
  end
  for _, d in ipairs(EXTRA_ANIM_DATA) do
@@ -446,6 +463,69 @@ do
   end
  end
 end
+
+
+-- BURN EDITOR CONTENIDO V16 (la pestaña estaba vacia, aqui se llena)
+do
+ local page=tabPages["BURN EDITOR"] if page then
+  local function mkRow(key,y,labelTxt,step)
+   local lb=Instance.new("TextLabel") lb.Size=UDim2.new(1,-24,0,16) lb.Position=UDim2.new(0,12,0,y) lb.BackgroundTransparency=1 lb.Text=labelTxt lb.TextColor3=Color3.fromRGB(185,195,220) lb.Font=Enum.Font.GothamBold lb.TextSize=11 lb.TextXAlignment=Enum.TextXAlignment.Left lb.Parent=page
+   local row=Instance.new("Frame") row.Size=UDim2.new(1,-24,0,28) row.Position=UDim2.new(0,12,0,y+16) row.BackgroundColor3=Color3.fromRGB(12,12,18) row.Parent=page Instance.new("UICorner",row).CornerRadius=UDim.new(0,6)
+   local minus=Instance.new("TextButton") minus.Size=UDim2.new(0,40,0,22) minus.Position=UDim2.new(0,4,0,3) minus.BackgroundColor3=Color3.fromRGB(50,50,65) minus.Text="◀" minus.TextColor3=Color3.fromRGB(255,255,255) minus.Font=Enum.Font.GothamBlack minus.TextSize=12 minus.Parent=row Instance.new("UICorner",minus).CornerRadius=UDim.new(0,5)
+   local box=Instance.new("TextBox") box.Size=UDim2.new(1,-92,0,22) box.Position=UDim2.new(0,48,0,3) box.BackgroundColor3=Color3.fromRGB(10,10,14) box.Text=fmt1(BurnConfig[key]) box.TextColor3=Color3.fromRGB(255,255,255) box.Font=Enum.Font.GothamBold box.TextSize=12 box.ClearTextOnFocus=false box.Parent=row Instance.new("UICorner",box).CornerRadius=UDim.new(0,5)
+   local plus=Instance.new("TextButton") plus.Size=UDim2.new(0,40,0,22) plus.Position=UDim2.new(1,-44,0,3) plus.BackgroundColor3=Color3.fromRGB(50,50,65) plus.Text="▶" plus.TextColor3=Color3.fromRGB(255,255,255) plus.Font=Enum.Font.GothamBlack plus.TextSize=12 plus.Parent=row Instance.new("UICorner",plus).CornerRadius=UDim.new(0,5)
+   local function apply(n) n=round1(n) if key=="count" or key=="shakeTimes" then n=math.max(1,math.floor(n+0.5)) box.Text=tostring(n) else box.Text=fmt1(n) end BurnConfig[key]=n saveConfig() end
+   minus.MouseButton1Click:Connect(function() apply((tonumber(box.Text) or 0)-step) end) plus.MouseButton1Click:Connect(function() apply((tonumber(box.Text) or 0)+step) end) box.FocusLost:Connect(function() local n=tonumber(box.Text) if n then apply(n) else box.Text=fmt1(BurnConfig[key]) end end)
+  end
+  local t=Instance.new("TextLabel") t.Size=UDim2.new(1,-24,0,20) t.Position=UDim2.new(0,12,0,4) t.BackgroundTransparency=1 t.Text="BURN EDITOR - TEMPORAL" t.TextColor3=Color3.fromRGB(255,255,255) t.Font=Enum.Font.GothamBlack t.TextSize=13 t.TextXAlignment=Enum.TextXAlignment.Left t.Parent=page
+  mkRow("count",28,"Cuantos Burn seguidos",1) mkRow("appearDelay",72,"Cada cuando aparece cada Burn (seg)",0.1) mkRow("jumpTime",116,"Tiempo del salto hacia adelante (seg)",0.1) mkRow("jumpForward",160,"Cuanto salta hacia ADELANTE",0.01) mkRow("jumpHeight",204,"Cuanto salta hacia ARRIBA",0.01) mkRow("pulseScale",248,"Cuanto PALPITA / crece (1.35 = mas grande)",0.05) mkRow("flipAmount",292,"Cuanto se VOLTEA / gira (grados, ej 18)",1) mkRow("shakeAmount",336,"Cuanto SHAKE a los lados",0.01) mkRow("shakeTimes",380,"Cuantas veces shake por cada Burn",1) mkRow("holdTime",424,"Cuanto se queda antes de quitarse (seg)",0.1) mkRow("gapTime",468,"Pausa entre Burn y Burn (seg)",0.1)
+ end
+end
+-- PASOS: editor secuencial para TODAS las voicelines, con boton + y flechas sin ceros
+do
+ local edPage=tabPages["PASOS"] local orderN=1
+ for _, d in ipairs(EXTRA_ANIM_DATA) do if not d.hidden then for clipIdx=1,#d.files do
+  local q=getEffectiveQuoteSpec(d, clipIdx) local key=tostring(d.id).."_"..tostring(clipIdx)
+  if not CustomStepsEdits[key] then local ds={} if q.t1~="" then table.insert(ds,{text=q.t1,wait=round1(q.split or 0)}) end if q.t2~="" then table.insert(ds,{text=q.t2,wait=round1(q.split2 or 0)}) end if q.t3~="" then table.insert(ds,{text=q.t3,wait=0}) end if #ds==0 then ds={{text="Texto",wait=0}} end CustomStepsEdits[key]=ds end
+  local steps=CustomStepsEdits[key]
+  local card=Instance.new("Frame") card.Size=UDim2.new(1,-10,0,110+#steps*56) card.BackgroundColor3=Color3.fromRGB(20,20,26) card.LayoutOrder=orderN card.Parent=edPage Instance.new("UICorner",card).CornerRadius=UDim.new(0,12) orderN=orderN+1
+  local titleLbl=Instance.new("TextLabel") titleLbl.Size=UDim2.new(1,-110,0,22) titleLbl.Position=UDim2.new(0,12,0,8) titleLbl.BackgroundTransparency=1 titleLbl.Text=d.name.." | Clip "..clipIdx titleLbl.TextColor3=Color3.fromRGB(255,255,255) titleLbl.Font=Enum.Font.GothamBold titleLbl.TextSize=12 titleLbl.TextXAlignment=Enum.TextXAlignment.Left titleLbl.Parent=card
+  local testBtn=Instance.new("TextButton") testBtn.Size=UDim2.new(0,84,0,24) testBtn.Position=UDim2.new(1,-96,0,7) testBtn.BackgroundColor3=Color3.fromRGB(65,115,240) testBtn.Text="TEST ▶" testBtn.TextColor3=Color3.fromRGB(255,255,255) testBtn.Font=Enum.Font.GothamBlack testBtn.TextSize=11 testBtn.Parent=card Instance.new("UICorner",testBtn).CornerRadius=UDim.new(0,7) testBtn.MouseButton1Click:Connect(function() playExtraVoiceline(d, player.Character, nil, clipIdx, true) end)
+  local hint=Instance.new("TextLabel") hint.Size=UDim2.new(1,-16,0,16) hint.Position=UDim2.new(0,8,0,32) hint.BackgroundTransparency=1 hint.Text="Ej: I (2.0s) -> can do (1.0s) -> better  |  Muestra el paso, espera ese tiempo, muestra el siguiente."
+  local juntarBtn=Instance.new("TextButton") juntarBtn.Size=UDim2.new(1,-16,0,26) juntarBtn.Position=UDim2.new(0,8,0,50) juntarBtn.BackgroundColor3=(CustomStepsAccum[key] and Color3.fromRGB(80,200,90) or Color3.fromRGB(70,70,85)) juntarBtn.Text=(CustomStepsAccum[key] and "JUNTAR: ON  -  I -> I can -> I can do better  (dale para apagar)" or "JUNTAR: OFF  -  I -> can -> better  (dale para juntar)") juntarBtn.TextColor3=Color3.fromRGB(255,255,255) juntarBtn.Font=Enum.Font.GothamBlack juntarBtn.TextSize=11 juntarBtn.Parent=card Instance.new("UICorner",juntarBtn).CornerRadius=UDim.new(0,7)
+  juntarBtn.MouseButton1Click:Connect(function() CustomStepsAccum[key]=not CustomStepsAccum[key] saveConfig() juntarBtn.BackgroundColor3=(CustomStepsAccum[key] and Color3.fromRGB(80,200,90) or Color3.fromRGB(70,70,85)) juntarBtn.Text=(CustomStepsAccum[key] and "JUNTAR: ON  -  I -> I can -> I can do better  (dale para apagar)" or "JUNTAR: OFF  -  I -> can -> better  (dale para juntar)") end)
+  -- FIX: mover los pasos 2px abajo porque ahora hay boton JUNTAR (los pasos empiezan en y=52, los subimos a 82)
+  |  Muestra el paso, espera ese tiempo, muestra el siguiente." hint.TextColor3=Color3.fromRGB(150,160,185) hint.Font=Enum.Font.GothamBold hint.TextSize=10 hint.TextXAlignment=Enum.TextXAlignment.Left hint.Parent=card
+  local rows={}
+  local function rebuild()
+   for _,r in ipairs(rows) do if r then r:Destroy() end end rows={}
+   steps=CustomStepsEdits[key]
+   for si,st in ipairs(steps) do
+    local y=82+(si-1)*56
+    local row=Instance.new("Frame") row.Size=UDim2.new(1,-16,0,52) row.Position=UDim2.new(0,8,0,y) row.BackgroundColor3=Color3.fromRGB(14,14,20) row.Parent=card Instance.new("UICorner",row).CornerRadius=UDim.new(0,6) table.insert(rows,row)
+    local lbl=Instance.new("TextLabel") lbl.Size=UDim2.new(0,58,0,20) lbl.Position=UDim2.new(0,6,0,4) lbl.BackgroundTransparency=1 lbl.Text="Paso "..si lbl.TextColor3=Color3.fromRGB(180,190,220) lbl.Font=Enum.Font.GothamBold lbl.TextSize=11 lbl.TextXAlignment=Enum.TextXAlignment.Left lbl.Parent=row
+    local tb=Instance.new("TextBox") tb.Size=UDim2.new(1,-80,0,24) tb.Position=UDim2.new(0,66,0,2) tb.BackgroundColor3=Color3.fromRGB(12,12,18) tb.Text=tostring(st.text or "") tb.TextColor3=Color3.fromRGB(255,255,255) tb.Font=Enum.Font.GothamSemibold tb.TextSize=12 tb.TextXAlignment=Enum.TextXAlignment.Left tb.ClearTextOnFocus=false tb.Parent=row Instance.new("UICorner",tb).CornerRadius=UDim.new(0,6) Instance.new("UIPadding",tb).PaddingLeft=UDim.new(0,6)
+    tb.FocusLost:Connect(function() st.text=tb.Text saveConfig() end)
+    local minus=Instance.new("TextButton") minus.Size=UDim2.new(0,28,0,20) minus.Position=UDim2.new(0,6,0,28) minus.BackgroundColor3=Color3.fromRGB(50,50,65) minus.Text="◀" minus.TextColor3=Color3.fromRGB(255,255,255) minus.Font=Enum.Font.GothamBlack minus.TextSize=11 minus.Parent=row Instance.new("UICorner",minus).CornerRadius=UDim.new(0,5)
+    local wbox=Instance.new("TextBox") wbox.Size=UDim2.new(0,60,0,20) wbox.Position=UDim2.new(0,38,0,28) wbox.BackgroundColor3=Color3.fromRGB(10,10,14) wbox.Text=fmt1(st.wait) wbox.TextColor3=Color3.fromRGB(255,255,255) wbox.Font=Enum.Font.GothamBold wbox.TextSize=11 wbox.ClearTextOnFocus=false wbox.Parent=row Instance.new("UICorner",wbox).CornerRadius=UDim.new(0,5)
+    local plus=Instance.new("TextButton") plus.Size=UDim2.new(0,28,0,20) plus.Position=UDim2.new(0,102,0,28) plus.BackgroundColor3=Color3.fromRGB(50,50,65) plus.Text="▶" plus.TextColor3=Color3.fromRGB(255,255,255) plus.Font=Enum.Font.GothamBlack plus.TextSize=11 plus.Parent=row Instance.new("UICorner",plus).CornerRadius=UDim.new(0,5)
+    local wlbl=Instance.new("TextLabel") wlbl.Size=UDim2.new(0,180,0,20) wlbl.Position=UDim2.new(0,136,0,28) wlbl.BackgroundTransparency=1 wlbl.Text="seg de espera DESPUES de este paso" wlbl.TextColor3=Color3.fromRGB(140,150,180) wlbl.Font=Enum.Font.GothamBold wlbl.TextSize=10 wlbl.TextXAlignment=Enum.TextXAlignment.Left wlbl.Parent=row
+    local function applyW(n) n=round1(math.max(0,n)) st.wait=n wbox.Text=fmt1(n) saveConfig() end
+    minus.MouseButton1Click:Connect(function() applyW((tonumber(wbox.Text) or 0)-0.1) end) plus.MouseButton1Click:Connect(function() applyW((tonumber(wbox.Text) or 0)+0.1) end) wbox.FocusLost:Connect(function() local n=tonumber(wbox.Text) if n then applyW(n) else wbox.Text=fmt1(st.wait) end end)
+    if si>1 then local del=Instance.new("TextButton") del.Size=UDim2.new(0,24,0,20) del.Position=UDim2.new(1,-30,0,4) del.BackgroundColor3=Color3.fromRGB(160,40,40) del.Text="X" del.TextColor3=Color3.fromRGB(255,255,255) del.Font=Enum.Font.GothamBlack del.TextSize=11 del.Parent=row Instance.new("UICorner",del).CornerRadius=UDim.new(0,5) del.MouseButton1Click:Connect(function() table.remove(steps,si) saveConfig() card.Size=UDim2.new(1,-10,0,110+#steps*56) rebuild() end) end
+   end
+   local addY=82+#steps*56
+   local addBtn=Instance.new("TextButton") addBtn.Size=UDim2.new(1,-16,0,30) addBtn.Position=UDim2.new(0,8,0,addY) addBtn.BackgroundColor3=Color3.fromRGB(80,180,90) addBtn.Text="+  AÑADIR MAS TEXTO" addBtn.TextColor3=Color3.fromRGB(255,255,255) addBtn.Font=Enum.Font.GothamBlack addBtn.TextSize=12 addBtn.Parent=card Instance.new("UICorner",addBtn).CornerRadius=UDim.new(0,8) table.insert(rows,addBtn)
+   addBtn.MouseButton1Click:Connect(function() table.insert(steps,{text="Nuevo texto",wait=1.0}) saveConfig() card.Size=UDim2.new(1,-10,0,110+#steps*56) rebuild() end)
+  end
+  rebuild()
+ end end end
+end
+
+
+
+-- FIX CANVAS V17: que las listas crezcan solas cuando agregas pasos, si no el paso nuevo no se ve
+for _, pn in ipairs({"PASOS","EDITOR","BURN EDITOR"}) do local pg=tabPages[pn] if pg and pg:IsA("ScrollingFrame") then pg.AutomaticCanvasSize=Enum.AutomaticSize.Y pg.CanvasSize=UDim2.new(0,0,0,0) end end
 
 selectTab("CHILD")
 task.spawn(function() local done={} for _,d in ipairs(EXTRA_ANIM_DATA) do for idx,file in ipairs(d.files) do if file~="" and not tonumber(file) and not done[file] then done[file]=true getAudioSource(file,"extra_"..d.id.."_"..idx,"url") end end end end)
