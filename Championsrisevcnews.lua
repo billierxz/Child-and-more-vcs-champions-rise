@@ -1,5 +1,5 @@
 
--- CHAMPIONS RISE VOICELINES - V11 CHILD
+-- CHAMPIONS RISE VOICELINES - V12 CHILD
 -- by billierxz
 -- Tabs: CHILD / ZATANNA / AGATHA / COLOR GLOB
 -- CHILD: Clap (76928116463481) + Pretty/Burn/You cant kill me (80634630789945) + Fun (118882565158512) + Are you though (98510301162227) + Are you really (94427307863066)
@@ -14,7 +14,7 @@ local Workspace = game:GetService("Workspace")
 local player = Players.LocalPlayer
 local getasset = getcustomasset or getsynasset
 local copyToClipboard = setclipboard or toclipboard or set_clipboard or (Clipboard and Clipboard.set)
-local SAVE_FILE = "ChampionsRiseVoicelines_V11.json"
+local SAVE_FILE = "ChampionsRiseVoicelines_V12.json"
 local VolumeData = {} local CustomQuoteEdits = {} local VoicelinesActivas = true local VfxActivos = true local SoloMisVoces = false
 local STAR_EMBLEM_URL = "https://i.postimg.cc/brck1DN4/1000331975-Photoroom.png"
 local ENERGY_BEAM_URL = "https://i.postimg.cc/Y2RQv9wp/1000331989-Photoroom.png"
@@ -66,19 +66,19 @@ local EXTRA_ANIM_DATA = {
   quotes={{t1="Are you though?",start=0,split=0,t2=""}}, defaultVols={3.0}, nocancel={true}},
  -- Are you really...? - cooldown 6s
  {id=94427307863066, name="CHILD - Are You Really?", char="CHILD", mode="cycle", group="main", cooldown=6,
-  files={"https://github.com/billierxz/Champions-rise-Vcs/blob/f3a5671aaa1a515e443c396201df845a18fc179d/blast%201%20y%202%20are%20you%20rlly.mp3"}
+  files={"https://github.com/billierxz/Champions-rise-Vcs/blob/f3a5671aaa1a515e443c396201df845a18fc179d/blast%201%20y%202%20are%20you%20rlly.mp3"}, -- SIN AUDIO PASADO: solo globo, pega el mp3 aqui cuando lo tengas
   displayNames={"Are you really...?"},
   quotes={{t1="Are you really...?",start=0,split=0,t2=""}}, defaultVols={3.0}, nocancel={true}},
  -- Anim 78492451746838: 2 voicelines que se turnan
  {id=78492451746838, name="CHILD - That Ends Now / Too Perfect", char="CHILD", mode="cycle", group="main", cooldown=0,
-  files={"https://github.com/billierxz/Champions-rise-Vcs/blob/b77037e5ae23639a7e4c35b8b87546cde9f513de/fire%20ball.mp3","https://github.com/billierxz/Champions-rise-Vcs/blob/aa5313026d7ec8fc8fe40f16b6616316a2e227e5/fire%20ball%20(1).mp3"},
+  files={"https://github.com/billierxz/Champions-rise-Vcs/blob/b77037e5ae23639a7e4c35b8b87546cde9f513de/fire%20ball.mp3","https://github.com/billierxz/Champions-rise-Vcs/blob/aa5313026d7ec8fc8fe40f16b6616316a2e227e5/fire%20ball%20%281%29.mp3"},
   displayNames={"That ends now.","Too perfect."},
   quotes={{t1="That ends now.",start=0,split=0,t2=""},{t1="Too perfect.",start=0,split=0,t2=""}}, defaultVols={3.0,3.0}, nocancel={true,true}},
  -- Anim 70442581520184: 2 voicelines que se turnan
  {id=70442581520184, name="CHILD - Rubber Glue / Own Power", char="CHILD", mode="cycle", group="main", cooldown=0,
-  files={"https://github.com/billierxz/Champions-rise-Vcs/blob/c88c4eb2e6539da11170865f52c403624fad7a64/piedras%20vc%20I%20am%20rubber%20and%20you're%20glue..mp3","https://github.com/billierxz/Champions-rise-Vcs/blob/78a693268fc7538dba45bfdf7783944d55b73e1b/Will%20use%20their%20own%20power%20to%20destroy%20them..mp3"},
-  displayNames={"I am rubber and you're glue","Will use their own power to destroy them."},
-  quotes={{t1="I am rubber and you're glue",start=0,split=0,t2=""},{t1="Will use their own power to destroy them.",start=0,split=0,t2=""}}, defaultVols={3.0,3.0}, nocancel={true,true}},
+  files={"https://github.com/billierxz/Champions-rise-Vcs/blob/c88c4eb2e6539da11170865f52c403624fad7a64/piedras%20vc%20I%20am%20rubber%20and%20you%27re%20glue..mp3","https://github.com/billierxz/Champions-rise-Vcs/blob/78a693268fc7538dba45bfdf7783944d55b73e1b/Will%20use%20their%20own%20power%20to%20destroy%20them..mp3"},
+  displayNames={"I am rubber and you%27re glue","Will use their own power to destroy them."},
+  quotes={{t1="I am rubber and you%27re glue",start=0,split=0,t2=""},{t1="Will use their own power to destroy them.",start=0,split=0,t2=""}}, defaultVols={3.0,3.0}, nocancel={true,true}},
  -- PEGA AQUI ZATANNA / AGATHA
 }
 local EXTRA_ANIM_BY_ID = {} for _,d in ipairs(EXTRA_ANIM_DATA) do EXTRA_ANIM_BY_ID[d.id]=d end
@@ -194,7 +194,44 @@ local function scheduleBubbleEnd(char,sessionId,pStart,minVis) if not char then 
 local cachedAudio={} local activeExtraVoices={} local extraSeq={} local extraLastPlay={} local previewSessionToken=0 local activePreviewSounds={}
 local function stopAllPreviewSounds() previewSessionToken=previewSessionToken+1 for i=#activePreviewSounds,1,-1 do local s=activePreviewSounds[i] activePreviewSounds[i]=nil if s then pcall(function() s.Looped=false s:Stop() s:Destroy() end) end end return previewSessionToken end
 local function sanitizeUrl(url) if type(url)~="string" then return url end return url:gsub("github%.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+)","raw.githubusercontent.com/%1/%2/%3/%4") end
-local function getAudioSource(rawSrc,cacheKey,srcType) if not rawSrc or rawSrc=="" then return nil end if srcType=="id" or tonumber(rawSrc) then return "rbxassetid://"..tostring(rawSrc) end if cachedAudio[cacheKey] then return cachedAudio[cacheKey] end local finalUrl=rawSrc if not finalUrl:match("^https?://") then finalUrl=GITHUB_BASE..finalUrl:gsub(" ","%%20") else finalUrl=sanitizeUrl(finalUrl) end local hash=0 for i=1,#finalUrl do hash=(hash*31+string.byte(finalUrl,i))%1000000007 end local safeKey=tostring(cacheKey):gsub("[^%w_]","") local fileName="v11_cr_"..safeKey.."_"..tostring(hash)..".mp3" if not (isfile and isfile(fileName)) then local ok=pcall(function() if writefile then writefile(fileName,game:HttpGet(finalUrl)) end end) if not ok then return finalUrl end end if getasset then local ok,asset=pcall(function() return getasset(fileName) end) if ok and asset then cachedAudio[cacheKey]=asset return asset end end return finalUrl end
+local function getAudioSource(rawSrc,cacheKey,srcType)
+ if not rawSrc or rawSrc=="" then return nil end
+ if srcType=="id" or tonumber(rawSrc) then return "rbxassetid://"..tostring(rawSrc) end
+ if cachedAudio[cacheKey] then return cachedAudio[cacheKey] end
+ -- 1) Normalizar a raw.githubusercontent.com (NUNCA github.com/blob, eso da ContentId formatting failed)
+ local finalUrl = rawSrc
+ if not finalUrl:match("^https?://") then finalUrl = GITHUB_BASE..finalUrl:gsub(" ","%%20") else finalUrl = sanitizeUrl(finalUrl) end
+ -- 2) Codificar caracteres que rompen HttpGet / SoundId: espacio, apóstrofe, paréntesis
+ finalUrl = finalUrl:gsub(" ", "%%20"):gsub("'", "%%27"):gsub("%(", "%%28"):gsub("%)", "%%29")
+ local hash=0 for i=1,#finalUrl do hash=(hash*31+string.byte(finalUrl,i))%1000000007 end
+ local safeKey=tostring(cacheKey):gsub("[^%w_]","") local fileName="v12_cr_"..safeKey.."_"..tostring(hash)..".mp3"
+ -- 3) Si el cache viejo es HTML / 404 de GitHub, borrarlo. Eso era lo que hacía fallar a pekabe / fire ball / rubber.
+ local function isBadBody(b) if type(b)~="string" or #b<500 then return true end local h=b:sub(1,64):lower() if h:find("<html") or h:find("<!doctype") or h:find("not found") then return true end return false end
+ if isfile and isfile(fileName) then
+  local okDel=false pcall(function() if readfile then local d=readfile(fileName) if isBadBody(d) then if delfile then delfile(fileName) end end end end)
+ end
+ if not (isfile and isfile(fileName)) then
+  local body=nil
+  -- Intento 1: http_request (executor) - el mas confiable para raw.githubusercontent
+  pcall(function()
+   for _,fn in ipairs({http_request, syn and syn.request, request}) do
+    if not body and fn then local res=fn({Url=finalUrl, Method="GET", Headers={["User-Agent"]="Mozilla/5.0", ["Accept"]="audio/mpeg"}}) if res and res.Body and not isBadBody(res.Body) then body=res.Body end end
+   end
+  end)
+  -- Intento 2: game:HttpGet
+  if not body then pcall(function() local b=game:HttpGet(finalUrl) if b and not isBadBody(b) then body=b end end) end
+  -- Intento 3: con ?raw=1 por si GitHub redirige
+  if not body then pcall(function() local b=game:HttpGet(finalUrl.."?raw=1") if b and not isBadBody(b) then body=b end end) end
+  if not body then
+   warn("[Voicelines] No se pudo descargar audio, se muestra solo globo: "..tostring(finalUrl))
+   return nil -- NUNCA regresar un https://github.com/... como SoundId, eso es el ContentId formatting failed
+  end
+  local okW=pcall(function() if writefile then writefile(fileName, body) end end)
+  if not okW then return nil end
+ end
+ if getasset then local ok,asset=pcall(function() return getasset(fileName) end) if ok and asset and type(asset)=="string" and asset~="" then cachedAudio[cacheKey]=asset return asset end end
+ return nil -- si no hay asset local, no regresar URL http
+end
 local function stopAllActiveVoices() stopAllPreviewSounds() for idx,info in pairs(activeExtraVoices) do if info.sound then pcall(function() info.sound:Stop() info.sound:Destroy() end) end if info.char and info.sessionId then endVoicelineEffect(info.char,info.sessionId) end activeExtraVoices[idx]=nil end end
 local function stopMainExtraForChar(char) for idx,info in pairs(activeExtraVoices) do if info.char==char and not info.noCancel and info.sound then local s=info.sound activeExtraVoices[idx]=nil pcall(function() local tw=TweenService:Create(s,TweenInfo.new(0.2,Enum.EasingStyle.Sine),{Volume=0}) tw:Play() tw.Completed:Connect(function() pcall(function() s:Stop() s:Destroy() end) end) end) end end end
 local function playExtraVoiceline(animData,targetChar,animTrack,forceIndex,isPreview)
@@ -216,7 +253,7 @@ local function playExtraVoiceline(animData,targetChar,animTrack,forceIndex,isPre
  local function onCancel() if cancelled then return end cancelled=true local stopped=false for _,s in ipairs(currentSounds) do if s and s.sound and not s.noCancel then stopped=true if s.idx then activeExtraVoices[s.idx]=nil end pcall(function() local tw=TweenService:Create(s.sound,TweenInfo.new(0.2,Enum.EasingStyle.Sine),{Volume=0}) tw:Play() tw.Completed:Connect(function() pcall(function() s.sound:Stop() s.sound:Destroy() end) end) end) end end if stopped then endVoicelineEffect(targetChar,sessionId) end end
  if animTrack and animData.group~="main_nocancel" then animTrack.Stopped:Connect(onCancel) end
  if animData.mode=="chain" and not forceIndex then
-  local function playChainStep(stepIdx) if cancelled or (not VoicelinesActivas and not isPreview) then return end if isPreview and myPreviewToken~=previewSessionToken then return end if stepIdx>#animData.files then finishSession(tick(),0) return end local dly=(stepIdx==2 and 0.15) or (stepIdx==3 and 0.5) or 0 if dly>0 then task.wait(dly) end if cancelled or (not VoicelinesActivas and not isPreview) then return end local vk=tostring(animData.id).."_"..tostring(stepIdx) local vol=getClipVolume(vk,animData.defaultVols[stepIdx] or 3.0) local q=getEffectiveQuoteSpec(animData,stepIdx) local nc=(not isPreview) and ((animData.group=="main_nocancel") or (animData.nocancel and animData.nocancel[stepIdx]==true)) local src=getAudioSource(animData.files[stepIdx],"extra_"..animData.id.."_"..stepIdx,"url") if not src then playChainStep(stepIdx+1) return end local ps=tick() bubbleData.burnBounce = (animData.burnClip==stepIdx) local mv=runBubbleTimeline(targetChar,bubbleData,sessionId,q.t1,q.start,q.split,q.t2,stepIdx>1,q.split2,q.t3) local sound=Instance.new("Sound") sound.SoundId=src sound.Volume=math.clamp(vol,0,10) sound.Looped=false sound:SetAttribute("IsCustomVoice",true) sound.Parent=isPreview and CoreGui or player:WaitForChild("PlayerGui") if isPreview then table.insert(activePreviewSounds,sound) end local idx=#activeExtraVoices+1 local si={sound=sound,char=targetChar,animId=animData.id,sessionId=sessionId,noCancel=nc,idx=idx} activeExtraVoices[idx]=si table.insert(currentSounds,si) local done=false local function ns() if done then return end done=true activeExtraVoices[idx]=nil pcall(function() sound:Stop() sound:Destroy() end) if stepIdx>=#animData.files then finishSession(ps,mv) else playChainStep(stepIdx+1) end end sound.Ended:Connect(ns) task.delay(10,ns) sound:Play() end task.spawn(function() playChainStep(1) end)
+  local function playChainStep(stepIdx) if cancelled or (not VoicelinesActivas and not isPreview) then return end if isPreview and myPreviewToken~=previewSessionToken then return end if stepIdx>#animData.files then finishSession(tick(),0) return end local dly=(stepIdx==2 and 0.15) or (stepIdx==3 and 0.5) or 0 if dly>0 then task.wait(dly) end if cancelled or (not VoicelinesActivas and not isPreview) then return end local vk=tostring(animData.id).."_"..tostring(stepIdx) local vol=getClipVolume(vk,animData.defaultVols[stepIdx] or 3.0) local q=getEffectiveQuoteSpec(animData,stepIdx) local nc=(not isPreview) and ((animData.group=="main_nocancel") or (animData.nocancel and animData.nocancel[stepIdx]==true)) local src=getAudioSource(animData.files[stepIdx],"extra_"..animData.id.."_"..stepIdx,"url") if not src then playChainStep(stepIdx+1) return end local ps=tick() bubbleData.burnBounce = (animData.burnClip==stepIdx) local mv=runBubbleTimeline(targetChar,bubbleData,sessionId,q.t1,q.start,q.split,q.t2,stepIdx>1,q.split2,q.t3) if type(src)=="string" and src:match("^https?://") then finishSession(ps,mv) return end local sound=Instance.new("Sound") sound.SoundId=src sound.Volume=math.clamp(vol,0,10) sound.Looped=false sound:SetAttribute("IsCustomVoice",true) sound.Parent=isPreview and CoreGui or player:WaitForChild("PlayerGui") if isPreview then table.insert(activePreviewSounds,sound) end local idx=#activeExtraVoices+1 local si={sound=sound,char=targetChar,animId=animData.id,sessionId=sessionId,noCancel=nc,idx=idx} activeExtraVoices[idx]=si table.insert(currentSounds,si) local done=false local function ns() if done then return end done=true activeExtraVoices[idx]=nil pcall(function() sound:Stop() sound:Destroy() end) if stepIdx>=#animData.files then finishSession(ps,mv) else playChainStep(stepIdx+1) end end sound.Ended:Connect(ns) task.delay(10,ns) sound:Play() end task.spawn(function() playChainStep(1) end)
  else
   local clipIdx=forceIndex if not clipIdx then local ck=targetChar.Name extraSeq[ck]=extraSeq[ck] or {} local sp=extraSeq[ck][animData.id] or 1 if sp>#animData.files then sp=1 end clipIdx=sp extraSeq[ck][animData.id]=(sp % #animData.files)+1 end
   local vk=tostring(animData.id).."_"..tostring(clipIdx) local vol=getClipVolume(vk,animData.defaultVols[clipIdx] or 3.0) local q=getEffectiveQuoteSpec(animData,clipIdx) local nc=(not isPreview) and ((animData.group=="main_nocancel") or (animData.nocancel and animData.nocancel[clipIdx]==true)) local ad=math.max(0,tonumber(q.audioDelay) or 0)
@@ -224,7 +261,7 @@ local function playExtraVoiceline(animData,targetChar,animTrack,forceIndex,isPre
    -- Si no hay audio (Are you...), solo muestra el globo
    local ps=tick() bubbleData.burnBounce=(animData.burnClip==clipIdx) local mv=runBubbleTimeline(targetChar,bubbleData,sessionId,q.t1,q.start,q.split,q.t2,false,q.split2,q.t3)
    if not src then finishSession(ps,mv) return end
-   local sound=Instance.new("Sound") sound.SoundId=src sound.Volume=math.clamp(vol,0,10) sound.Looped=false sound:SetAttribute("IsCustomVoice",true) sound.Parent=isPreview and CoreGui or player:WaitForChild("PlayerGui") if isPreview then table.insert(activePreviewSounds,sound) end local idx=#activeExtraVoices+1 local si={sound=sound,char=targetChar,animId=animData.id,sessionId=sessionId,noCancel=nc,idx=idx} activeExtraVoices[idx]=si table.insert(currentSounds,si) local fin=false local function onDone() if fin then return end fin=true activeExtraVoices[idx]=nil pcall(function() sound:Stop() sound:Destroy() end) finishSession(ps,mv) end sound.Ended:Connect(onDone) task.delay(10,onDone) sound:Play() end
+   if type(src)=="string" and src:match("^https?://") then finishSession(ps,mv) return end local sound=Instance.new("Sound") sound.SoundId=src sound.Volume=math.clamp(vol,0,10) sound.Looped=false sound:SetAttribute("IsCustomVoice",true) sound.Parent=isPreview and CoreGui or player:WaitForChild("PlayerGui") if isPreview then table.insert(activePreviewSounds,sound) end local idx=#activeExtraVoices+1 local si={sound=sound,char=targetChar,animId=animData.id,sessionId=sessionId,noCancel=nc,idx=idx} activeExtraVoices[idx]=si table.insert(currentSounds,si) local fin=false local function onDone() if fin then return end fin=true activeExtraVoices[idx]=nil pcall(function() sound:Stop() sound:Destroy() end) finishSession(ps,mv) end sound.Ended:Connect(onDone) task.delay(10,onDone) sound:Play() end
   if ad>0 then task.delay(ad,startClip) else startClip() end
  end
 end
