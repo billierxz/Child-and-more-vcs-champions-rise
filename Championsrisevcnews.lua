@@ -1,5 +1,5 @@
 
--- CHAMPIONS RISE VOICELINES - V20 CHILD - DELTA
+-- CHAMPIONS RISE VOICELINES - V21 CHILD - DELTA
 -- DELTA SAFE: NO usa gethui(), NO usa syn.protect_gui, NO usa CoreGui para la GUI, NO llama directo a funciones de executor sin checar type=="function"
 -- Si Delta no tiene una funcion, se usa PlayerGui / solo globo, nunca se llama a nil.
 -- by billierxz
@@ -19,7 +19,7 @@ local getasset = nil
 if type(getcustomasset)=="function" then getasset=getcustomasset elseif type(getsynasset)=="function" then getasset=getsynasset end
 local function safeGetAsset(path) if type(getasset)=="function" then local ok,res=pcall(getasset,path) if ok then return res end end return nil end
 local copyToClipboard = setclipboard or toclipboard or set_clipboard or (Clipboard and Clipboard.set) or function(...) end -- V18 FIX: nunca nil, si no hay clipboard no rompe
-local SAVE_FILE = "ChampionsRiseVoicelines_V20.json"
+local SAVE_FILE = "ChampionsRiseVoicelines_V21.json"
 local VolumeData = {} local CustomQuoteEdits = {} local VoicelinesActivas = true local VfxActivos = true local SoloMisVoces = false
 local STAR_EMBLEM_URL = "https://i.postimg.cc/brck1DN4/1000331975-Photoroom.png"
 local ENERGY_BEAM_URL = "https://i.postimg.cc/Y2RQv9wp/1000331989-Photoroom.png"
@@ -33,7 +33,7 @@ local function isValidImageBody(body) if type(body) ~= "string" or #body < 500 t
 local function applySafeWebImage(imageLabel, url, fileName)
  if not imageLabel then return end if loadedImageCache[fileName] then pcall(function() imageLabel.Image = loadedImageCache[fileName] end) return end
  task.spawn(function() local assetPath=nil pcall(function() if isfile and isfile(fileName) and readfile and getasset then local d=readfile(fileName) if isValidImageBody(d) then assetPath=safeGetAsset(fileName) end end end)
-  if not assetPath then for _,fn in ipairs({http_request, (type(syn)=="table" and type(syn.request)=="function" and syn.request or nil), request}) do if not assetPath and fn and writefile and getasset then pcall(function() local res=fn({Url=url,Method="GET",Headers={["User-Agent"]="Mozilla/5.0"}}) if res and isValidImageBody(res.Body) then writefile(fileName,res.Body) assetPath=safeGetAsset(fileName) end end) end end if not assetPath then pcall(function() if writefile and getasset then local b=game:HttpGet(url) if isValidImageBody(b) then writefile(fileName,b) assetPath=safeGetAsset(fileName) end end end) end end
+  if not assetPath then local _reqFns={} if type(http_request)=="function" then table.insert(_reqFns,http_request) end if type(syn)=="table" and type(syn.request)=="function" then table.insert(_reqFns,syn.request) end if type(request)=="function" then table.insert(_reqFns,request) end for _,fn in ipairs(_reqFns) do if not assetPath and fn and writefile and getasset then pcall(function() local res=fn({Url=url,Method="GET",Headers={["User-Agent"]="Mozilla/5.0"}}) if res and isValidImageBody(res.Body) then writefile(fileName,res.Body) assetPath=safeGetAsset(fileName) end end) end end if not assetPath then pcall(function() if writefile and getasset then local b=game:HttpGet(url) if isValidImageBody(b) then writefile(fileName,b) assetPath=safeGetAsset(fileName) end end end) end end
   if assetPath then loadedImageCache[fileName]=assetPath pcall(function() if imageLabel and imageLabel.Parent then imageLabel.Image=assetPath end end) end end)
 end
 local CustomGlobeHex=nil local CustomGlobeName="Color Personalizado" local CustomGlobeColor=nil local SavedGlobeColors={}
@@ -254,7 +254,7 @@ local function getAudioSource(rawSrc,cacheKey,srcType)
  -- 2) Codificar caracteres que rompen HttpGet / SoundId: espacio, apóstrofe, paréntesis
  finalUrl = finalUrl:gsub(" ", "%%20"):gsub("'", "%%27"):gsub("%(", "%%28"):gsub("%)", "%%29")
  local hash=0 for i=1,#finalUrl do hash=(hash*31+string.byte(finalUrl,i))%1000000007 end
- local safeKey=tostring(cacheKey):gsub("[^%w_]","") local fileName="v20_cr_"..safeKey.."_"..tostring(hash)..".mp3"
+ local safeKey=tostring(cacheKey):gsub("[^%w_]","") local fileName="v21_cr_"..safeKey.."_"..tostring(hash)..".mp3"
  -- 3) Si el cache viejo es HTML / 404 de GitHub, borrarlo. Eso era lo que hacía fallar a pekabe / fire ball / rubber.
  local function isBadBody(b) if type(b)~="string" or #b<500 then return true end local h=b:sub(1,64):lower() if h:find("<html") or h:find("<!doctype") or h:find("not found") then return true end return false end
  if isfile and isfile(fileName) then
@@ -264,7 +264,7 @@ local function getAudioSource(rawSrc,cacheKey,srcType)
   local body=nil
   -- Intento 1: http_request (executor) - el mas confiable para raw.githubusercontent
   pcall(function()
-   for _,fn in ipairs({http_request, (type(syn)=="table" and type(syn.request)=="function" and syn.request or nil), request}) do
+   local _reqFns={} if type(http_request)=="function" then table.insert(_reqFns,http_request) end if type(syn)=="table" and type(syn.request)=="function" then table.insert(_reqFns,syn.request) end if type(request)=="function" then table.insert(_reqFns,request) end for _,fn in ipairs(_reqFns) do
     if not body and fn then local res=fn({Url=finalUrl, Method="GET", Headers={["User-Agent"]="Mozilla/5.0", ["Accept"]="audio/mpeg"}}) if res and res.Body and not isBadBody(res.Body) then body=res.Body end end
    end
   end)
@@ -285,7 +285,7 @@ end
 local function stopAllActiveVoices() stopAllPreviewSounds() for idx,info in pairs(activeExtraVoices) do if info.sound then pcall(function() info.sound:Stop() info.sound:Destroy() end) end if info.char and info.sessionId then endVoicelineEffect(info.char,info.sessionId) end activeExtraVoices[idx]=nil end end
 local function stopMainExtraForChar(char) for idx,info in pairs(activeExtraVoices) do if info.char==char and not info.noCancel and info.sound then local s=info.sound activeExtraVoices[idx]=nil pcall(function() local tw=TweenService:Create(s,TweenInfo.new(0.2,Enum.EasingStyle.Sine),{Volume=0}) tw:Play() tw.Completed:Connect(function() pcall(function() s:Stop() s:Destroy() end) end) end) end end end
 local function playExtraVoiceline(animData,targetChar,animTrack,forceIndex,isPreview)
- if not VoicelinesActivas and not isPreview then return end if not targetChar then return end if SoloMisVoces and not isPreview and targetChar~=player.Character then return end
+ if not VoicelinesActivas and not isPreview then return end targetChar=targetChar or player.Character if not targetChar then warn("[Voicelines] TEST sin personaje, espera a que cargue tu char y dale otra vez") return end if SoloMisVoces and not isPreview and targetChar~=player.Character then return end
  local myPreviewToken=nil if isPreview then myPreviewToken=stopAllPreviewSounds() end
  if not isPreview then for _,s in pairs(activeExtraVoices) do if s.char==targetChar and s.animId==animData.id then return end end end
  local now=tick()
@@ -315,7 +315,7 @@ local function playExtraVoiceline(animData,targetChar,animTrack,forceIndex,isPre
    local q=getEffectiveQuoteSpec(animData,stepIdx)
    local nc=(not isPreview) and ((animData.group=="main_nocancel") or (animData.nocancel and animData.nocancel[stepIdx]==true))
    local src=getAudioSource(animData.files[stepIdx],"extra_"..animData.id.."_"..stepIdx,"url")
-   if not src then playChainStep(stepIdx+1) return end
+   if not src then local _ps=tick() local _mv=runStepsOrBubble(targetChar,bubbleData,sessionId,animData,stepIdx,q) warn("[Voicelines] Sin audio para clip "..tostring(stepIdx).." ("..tostring(animData.name).."), solo globo") task.delay(math.max(0.5,_mv),function() if not cancelled then playChainStep(stepIdx+1) end end) return end
    local ps=tick()
    bubbleData.burnBounce=(animData.burnClip==stepIdx)
    local mv=runStepsOrBubble(targetChar,bubbleData,sessionId,animData,stepIdx,q)
@@ -350,7 +350,7 @@ local function playExtraVoiceline(animData,targetChar,animTrack,forceIndex,isPre
   local function startClip() if cancelled or (not VoicelinesActivas and not isPreview) then return end if isPreview and myPreviewToken~=previewSessionToken then return end local src=getAudioSource(animData.files[clipIdx],"extra_"..animData.id.."_"..clipIdx,"url")
    -- Si no hay audio (Are you...), solo muestra el globo
    local ps=tick() bubbleData.burnBounce=(animData.burnClip==clipIdx) local mv=runStepsOrBubble(targetChar,bubbleData,sessionId,animData,clipIdx,q)
-   if not src then finishSession(ps,mv) return end
+   if not src then warn("[Voicelines] Sin audio para "..tostring(animData.name).." clip "..tostring(clipIdx)..", solo globo") finishSession(ps,mv) return end
    if type(src)=="string" and src:match("^https?://") then finishSession(ps,mv) return end local sound=Instance.new("Sound") sound.SoundId=src sound.Volume=math.clamp(vol,0,10) sound.Looped=false sound:SetAttribute("IsCustomVoice",true) sound.Parent=player:WaitForChild("PlayerGui") -- DELTA: siempre PlayerGui, nunca CoreGui if isPreview then table.insert(activePreviewSounds,sound) end local idx=#activeExtraVoices+1 local si={sound=sound,char=targetChar,animId=animData.id,sessionId=sessionId,noCancel=nc,idx=idx} activeExtraVoices[idx]=si table.insert(currentSounds,si) local fin=false local function onDone() if fin then return end fin=true activeExtraVoices[idx]=nil pcall(function() sound:Stop() sound:Destroy() end) finishSession(ps,mv) end sound.Ended:Connect(onDone) task.delay(10,onDone) sound:Play() end
   if ad>0 then task.delay(ad,startClip) else startClip() end
  end
@@ -366,7 +366,7 @@ local mainFrame=Instance.new("Frame") mainFrame.Size=UDim2.new(0,500,0,620) main
 local mainStroke=Instance.new("UIStroke",mainFrame) mainStroke.Color=COLOR_CELESTE mainStroke.Thickness=1.5 mainStroke.Transparency=0.5 mainFrame.Size=UDim2.new(0,0,0,0) TweenService:Create(mainFrame,TweenInfo.new(0.6,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Size=UDim2.new(0,500,0,620)}):Play()
 task.spawn(function() while task.wait() do if not mainFrame or not mainFrame.Parent then break end mainStroke.Color=GLOBAL_PALETTE[(math.floor(tick()*1.2)%#GLOBAL_PALETTE)+1] end end)
 local topBar=Instance.new("Frame") topBar.Size=UDim2.new(1,0,0,52) topBar.BackgroundTransparency=1 topBar.Active=true topBar.Parent=mainFrame
-local title=Instance.new("TextLabel") title.Size=UDim2.new(0,250,1,0) title.Position=UDim2.new(0,16,0,0) title.BackgroundTransparency=1 title.Text="CHAMPIONS RISE VOICELINES - V20 DELTA" title.TextColor3=Color3.fromRGB(255,255,255) title.Font=Enum.Font.GothamBlack title.TextSize=14 title.TextXAlignment=Enum.TextXAlignment.Left title.Parent=topBar local tg=Instance.new("UIGradient",title) tg.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,COLOR_CELESTE),ColorSequenceKeypoint.new(0.5,COLOR_ROJO),ColorSequenceKeypoint.new(1,COLOR_VIOLETA)})
+local title=Instance.new("TextLabel") title.Size=UDim2.new(0,250,1,0) title.Position=UDim2.new(0,16,0,0) title.BackgroundTransparency=1 title.Text="CHAMPIONS RISE VOICELINES - V21 DELTA" title.TextColor3=Color3.fromRGB(255,255,255) title.Font=Enum.Font.GothamBlack title.TextSize=14 title.TextXAlignment=Enum.TextXAlignment.Left title.Parent=topBar local tg=Instance.new("UIGradient",title) tg.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,COLOR_CELESTE),ColorSequenceKeypoint.new(0.5,COLOR_ROJO),ColorSequenceKeypoint.new(1,COLOR_VIOLETA)})
 local vfxBtn=Instance.new("TextButton") vfxBtn.Size=UDim2.new(0,62,0,24) vfxBtn.Position=UDim2.new(1,-214,0.5,-12) vfxBtn.BackgroundColor3=VfxActivos and Color3.fromRGB(70,110,240) or Color3.fromRGB(45,45,55) vfxBtn.Text=VfxActivos and "VFX: ON" or "VFX: OFF" vfxBtn.TextColor3=Color3.fromRGB(255,255,255) vfxBtn.Font=Enum.Font.GothamBold vfxBtn.TextSize=10 vfxBtn.Parent=topBar Instance.new("UICorner",vfxBtn).CornerRadius=UDim.new(1,0)
 vfxBtn.MouseButton1Click:Connect(function() VfxActivos=not VfxActivos vfxBtn.Text=VfxActivos and "VFX: ON" or "VFX: OFF" TweenService:Create(vfxBtn,TweenInfo.new(0.25),{BackgroundColor3=VfxActivos and Color3.fromRGB(70,110,240) or Color3.fromRGB(45,45,55)}):Play() if not VfxActivos then for ch,bb in pairs(charBillboards) do setHeadParticles(ch,false) if bb then bb.Enabled=false end end end saveConfig() end)
 local switchBg=Instance.new("Frame") switchBg.Size=UDim2.new(0,46,0,24) switchBg.Position=UDim2.new(1,-144,0.5,-12) switchBg.BackgroundColor3=Color3.fromRGB(80,220,120) switchBg.Parent=topBar Instance.new("UICorner",switchBg).CornerRadius=UDim.new(1,0)
@@ -525,7 +525,7 @@ do
    minus.MouseButton1Click:Connect(function() apply((tonumber(box.Text) or 0)-step) end) plus.MouseButton1Click:Connect(function() apply((tonumber(box.Text) or 0)+step) end) box.FocusLost:Connect(function() local n=tonumber(box.Text) if n then apply(n) else box.Text=fmt1(BurnConfig[key]) end end)
   end
   local t=Instance.new("TextLabel") t.Size=UDim2.new(1,-24,0,20) t.Position=UDim2.new(0,12,0,4) t.BackgroundTransparency=1 t.Text="BURN EDITOR - TEMPORAL" t.TextColor3=Color3.fromRGB(255,255,255) t.Font=Enum.Font.GothamBlack t.TextSize=13 t.TextXAlignment=Enum.TextXAlignment.Left t.Parent=page
-  mkRow("count",28,"Cuantos Burn seguidos",1) mkRow("appearDelay",72,"Cada cuando aparece cada Burn (seg)",0.1) mkRow("jumpTime",116,"Tiempo del salto hacia adelante (seg)",0.1) mkRow("jumpForward",160,"Cuanto salta hacia ADELANTE",0.01) mkRow("jumpHeight",204,"Cuanto salta hacia ARRIBA",0.01) mkRow("pulseScale",248,"Cuanto PALPITA / crece (1.35 = mas grande)",0.05) mkRow("flipAmount",292,"Cuanto se VOLTEA / gira (grados, ej 18)",1) mkRow("shakeAmount",336,"Cuanto SHAKE a los lados",0.01) mkRow("shakeTimes",380,"Cuantas veces shake por cada Burn",1) mkRow("holdTime",424,"Cuanto se queda antes de quitarse (seg)",0.1) mkRow("gapTime",468,"Pausa entre Burn y Burn (seg)",0.1)
+  mkRow("count",28,"Cuantos Burn seguidos",1) mkRow("appearDelay",72,"Cada cuando aparece cada Burn (seg)",0.1) mkRow("jumpTime",116,"Tiempo del salto hacia adelante (seg)",0.1) mkRow("jumpForward",160,"Cuanto salta hacia ADELANTE",0.01) mkRow("jumpHeight",204,"Cuanto salta hacia ARRIBA",0.01) mkRow("pulseScale",248,"Cuanto PALPITA / crece (1.35 = mas grande)",0.05) mkRow("flipAmount",292,"Cuanto se VOLTEA / gira (grados, ej 18)",1) mkRow("shakeAmount",336,"Cuanto SHAKE a los lados",0.01) mkRow("shakeTimes",380,"Cuantas veces shake por cada Burn",1) mkRow("holdTime",424,"Cuanto se queda antes de quitarse (seg)",0.1) mkRow("gapTime",468,"Pausa entre Burn y Burn (seg)",0.1) local burnTest=Instance.new("TextButton") burnTest.Size=UDim2.new(1,-24,0,32) burnTest.Position=UDim2.new(0,12,0,512) burnTest.BackgroundColor3=Color3.fromRGB(65,115,240) burnTest.Text="TEST BURN  -  probar Burn sin hacer la anim" burnTest.TextColor3=Color3.fromRGB(255,255,255) burnTest.Font=Enum.Font.GothamBlack burnTest.TextSize=12 burnTest.Parent=page Instance.new("UICorner",burnTest).CornerRadius=UDim.new(0,8) burnTest.MouseButton1Click:Connect(function() local d=nil for _,dd in ipairs(EXTRA_ANIM_DATA) do if dd.id==80634630789945 then d=dd break end end if d then playExtraVoiceline(d,player.Character,nil,2,true) else warn("[Voicelines] No se encontro Burn") end end)
  end
 end
 -- PASOS: editor secuencial para TODAS las voicelines, con boton + y flechas sin ceros
